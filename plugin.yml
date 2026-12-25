@@ -1,0 +1,8 @@
+name: TalismanoTempo
+version: 0.2.0
+main: it.talismano.TalismanoPlugin
+api-version: '26.1'
+commands:
+  flashback:
+    description: Rivedi il passato (tieni in mano il talismano)
+    usage: /flashback [minuti]
