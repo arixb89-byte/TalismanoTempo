@@ -1,0 +1,20 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: |
+          mkdir -p src/main/java/it/talismano src/main/resources
+          mv TalismanoPlugin.java src/main/java/it/talismano/
+          mv plugin.yml src/main/resources/
+          mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TalismanoTempo
+          path: target/*.jar
